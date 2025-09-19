@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up - B.P Monitor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="navbar">
+  <div class="brand">B.P Monitor</div>
+</div>
+
+<div class="container">
+  <div class="card">
+    <h1>Create Account</h1>
+    <form id="signupForm">
+      <div class="form-field">
+        <label for="username">Username</label>
+        <input type="text" id="username" required>
+      </div>
+
+      <div class="form-field">
+        <label for="password">Password</label>
+        <input type="password" id="password" required>
+      </div>
+
+      <button type="submit">Sign Up</button>
+    </form>
+    <a href="index.html" class="link">Already have an account? Login</a>
+  </div>
+</div>
+
+<script>
+document.getElementById("signupForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  const username = document.getElementById("username").value.trim();
+  const password = document.getElementById("password").value;
+
+  let users = JSON.parse(localStorage.getItem("users")) || [];
+  if(users.some(u => u.username === username)){
+    alert("Username already exists!");
+    return;
+  }
+  users.push({username, password});
+  localStorage.setItem("users", JSON.stringify(users));
+  alert("Sign up successful! Please login.");
+  window.location.href = "index.html";
+});
+</script>
+</body>
+</html>
